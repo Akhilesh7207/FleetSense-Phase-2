@@ -1,0 +1,48 @@
+
+[project]
+name = "fleetsense-phase-2"
+version = "2.0.0"
+description = "FleetSense demand forecasting and prediction service"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb",
+    "pandas",
+    "polars",
+    "pyarrow",
+    "scikit-learn",
+    "lightgbm",
+    "statsmodels",
+    "mlflow",
+    "fastapi",
+    "uvicorn",
+    "streamlit",
+    "pandera",
+    "holidays",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+    "httpx",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "fleetsense"
+module-root = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
